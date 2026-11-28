@@ -23,7 +23,6 @@ jobs:
           export ANDROID_SDK_ROOT=$ANDROID_HOME
           mkdir -p app/src/main/java/com/aks/autocallcenter
           mkdir -p app/src/main/res/values
-          mkdir -p gradle/wrapper
 
           cat << 'EOF' > settings.gradle
           rootProject.name = "AKSAutoCallCenter"
@@ -43,7 +42,7 @@ jobs:
                   mavenCentral()
               }
               dependencies {
-                  classpath 'com.android.tools.build:gradle:8.1.4'
+                  classpath 'com.android.tools.build:gradle:8.9.1'
               }
           }
           allprojects {
@@ -301,8 +300,12 @@ jobs:
               }
 
               private void updateInfo(String extra) {
-                  String aName = audioUri != null ? getName(audioUri) : "None";
+                  String aName = audioUri != null ? getName(uriOrNull()) : "None";
                   tvInfo.setText("Numbers: " + numbers.size() + " | Audio: " + aName + " (" + extra + ")");
+              }
+
+              private Uri uriOrNull() {
+                  return audioUri;
               }
 
               private void startCalls() {
@@ -419,9 +422,7 @@ jobs:
           }
           EOF
 
-          gradle wrapper --gradle-version 8.2 --distribution-type bin
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
