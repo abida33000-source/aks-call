@@ -14,9 +14,10 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - uses: android-actions/setup-android@v3
       - name: Build Standalone APK
         run: |
+          export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          export ANDROID_SDK_ROOT=$ANDROID_HOME
           mkdir -p app/src/main/java/com/aks/autocallcenter
           mkdir -p app/src/main/res/values
           mkdir -p gradle/wrapper
@@ -30,6 +31,7 @@ jobs:
           org.gradle.jvmargs=-Xmx2048m
           android.useAndroidX=true
           android.nonTransitiveRClass=true
+          android.suppressUnsupportedCompileSdk=33
           EOF
 
           cat << 'EOF' > build.gradle
@@ -401,4 +403,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AKS-
+          name: AKS-Auto-Call-Center-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
